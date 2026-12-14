@@ -11,22 +11,12 @@
  */
 class Solution {
 public:
+    int depth(TreeNode* root){
+        if(root == nullptr) return 0;
+
+        return 1 + max(depth(root->left),depth(root->right));
+    }
     int maxDepth(TreeNode* root) {
-        if(root==nullptr) return 0;
-        queue<TreeNode*> q;
-        q.push(root);
-        int max =0;
-        while(!q.empty()){
-            int len = q.size();
-            for(int i=0;i<len;i++){
-                TreeNode* top = q.front();
-                if(top->left!=nullptr) q.push(top->left);
-                if(top->right!=nullptr) q.push(top->right);
-                q.pop();
-            }
-            max++;
-        }
-        return max;
-        
+        return depth(root);
     }
 };
