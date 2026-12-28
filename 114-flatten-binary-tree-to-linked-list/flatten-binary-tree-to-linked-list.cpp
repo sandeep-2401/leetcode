@@ -10,28 +10,22 @@
  * };
  */
 class Solution {
-    vector<TreeNode*> vec;
 public:
-    void func(TreeNode* root){
-        if(root==nullptr) return;
-        vec.push_back(root);
-        func(root->left);
-        func(root->right);
-    }
-
     void flatten(TreeNode* root) {
-        if(root == nullptr) return;
-        func(root);
-        int l = vec.size();
+        stack<TreeNode*> st;
 
-        for(int i=0;i<l-1;i++){
-            vec[i]->right = vec[i+1];
-            vec[i]->left = nullptr;
+        if(root==nullptr) return;
+
+        st.push(root);
+        
+        while(!st.empty()){
+            TreeNode* curr = st.top();
+            st.pop();
+            if(curr->right) st.push(curr->right);
+            if(curr->left) st.push(curr->left);
+
+            curr->right = st.empty() ? nullptr : st.top();
+            curr->left = nullptr;
         }
-
-        vec[l-1]->right = nullptr;
-        vec[l-1]->left = nullptr;  
-
     }
-
 };
